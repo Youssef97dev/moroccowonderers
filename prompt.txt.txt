@@ -1,0 +1,115 @@
+# Project Specification: Morocco Wanderers (moroccowanderers.com)
+
+## Role & Objective
+You are a Senior Full-Stack Web Developer and UI/UX Designer. Build a high-converting, editorial luxury trekking and guided tour website for **Morocco Wanderers** (`moroccowanderers.com`), specializing in High Atlas, Mount Toubkal, and Berber valley expeditions departing from Marrakech.
+
+The visual identity must replicate the warm, minimalist European luxury aesthetic of **Ukio.com**, adapted seamlessly for Moroccan mountain hospitality.
+
+---
+
+## 1. Tech Stack & Architecture
+- **Framework:** Next.js (App Router, `output: 'export'` ready for static hosting on cPanel/Vercel) + TypeScript
+- **Styling:** Tailwind CSS (v4 or v3)
+- **Animations:** `framer-motion` (for smooth scroll-reveals, subtle parallax, and editorial image transitions)
+- **Icons:** `lucide-react` (thin stroke `strokeWidth={1.5}` for an editorial feel)
+- **SEO:** Dynamic metadata (`EN` default, structured for future `FR`/`ES` i18n), JSON-LD `TouristTrip` / `TravelAgency` schemas, semantic HTML, and optimized image alt tags.
+
+---
+
+## 2. Design System & Visual Identity (Ukio.com Aesthetic)
+Strictly enforce this palette and typography across all components:
+
+### Color Palette
+- **Primary Background:** `#FAF9F6` (Warm Off-White / Alabaster)
+- **Secondary Surface / Cards:** `#F3EFEA` (Soft Sand / Cream)
+- **Elevated Cards & Search/Filter Bar:** `#FFFFFF` (Pure White)
+- **Primary Text & Primary Buttons:** `#181818` (Deep Charcoal / Soft Black)
+- **Secondary Text:** `#6B6661` (Warm Gray)
+- **Borders & Dividers:** `#E5DFD7` (Light Stone — use `1px solid #E5DFD7` hairline borders; avoid heavy drop shadows)
+- **Accent / Hover:** `#2C2A29`
+- **Status & Vibe Badges:** Subtle muted terracotta (`#B06C4E` / `#F5ECE7` bg) for "Best Seller / Challenging" and muted olive (`#5A634C` / `#EFF2EC` bg) for "Day Trip / Easy".
+
+### Typography (Google Fonts)
+- **Editorial Headings (`h1`, `h2`, hero titles):** `'Playfair Display'` (refined serif, tight tracking `-0.02em`)
+- **UI Headings, Body, Navigation & Pricing:** `'Plus Jakarta Sans'` (clean, airy, legible)
+
+### UI/UX Rules
+- Generous whitespace (`py-20` to `py-28` section spacing).
+- Soft border-radius: `rounded-2xl` on cards/image containers, `rounded-full` on pill buttons, category tabs, and floating search/filter bars.
+- Zero harsh shadows; rely on contrast between `#FAF9F6`, `#F3EFEA`, `#FFFFFF`, and hairline borders.
+- Mobile-first responsive design with smooth sticky headers and bottom/floating CTAs on mobile.
+
+---
+
+## 3. Assets Integration (Logo & 34 Images)
+- Place all 34 tour/landscape images inside `/public/images/gallery/` (named sequentially or by category, e.g., `01.jpg` to `34.jpg`) and the brand logo at `/public/images/logo.png` (or `.svg`).
+- Create a centralized `/src/data/media.ts` file that maps all 34 images cleanly so zero images go unused across the Hero, Tour Cards, Gallery/Lookbook Masonry, and Tour Detail Pages.
+- Use `next/image` with proper `aspect-*` containers and `object-cover` to prevent layout shift (CLS).
+
+---
+
+## 4. Image Animation Requirements (Editorial & Smooth)
+Implement refined, GPU-accelerated `framer-motion` animations—never flashy or bouncy. Everything should feel calm, cinematic, and luxurious:
+1. **Hero Ken Burns Effect:** Very slow, subtle scale zoom (`1.0` → `1.06` over 12s) on the full-bleed hero image with a soft dark gradient overlay so editorial text pops.
+2. **Card Hover Zoom:** Smooth `scale-105` transition (`duration-700 ease-out`) inside `overflow-hidden rounded-2xl` containers when hovering over tour cards.
+3. **Scroll-Reveal Fade & Clip:** Images and cards softly fade in and translate upward (`y: 24 -> 0`, `opacity: 0 -> 1`, `viewport={{ once: true, amount: "some" }}`) as the user scrolls.
+4. **Parallax Editorial Band:** A subtle vertical parallax shift (`useScroll` + `useTransform`) on the full-width featured expedition banner.
+5. **Interactive Gallery Lightbox:** On the `/gallery` page and Tour Detail pages, display the 34 photos in an asymmetric editorial masonry grid with smooth layout transitions and a minimalist fullscreen lightbox viewer with keyboard navigation.
+
+---
+
+## 5. Tour Catalog & Services Data
+Create a structured dataset (`/src/data/tours.ts`) categorizing all **14 core experiences** below. Polish copy into concise, evocative, luxury-editorial descriptions with realistic durations, difficulty levels, and category filters (`All`, `Multi-Day Treks`, `Toubkal Summits`, `Day Excursions`, `Cultural & Family`).
+
+### Toubkal Summits & High Atlas Multi-Day Treks
+1. **2 Days Mount Toubkal Ascent** — Classic summit push via Refuge du Toubkal (4,167m).
+2. **3 Days Toubkal Pass from Aguelzim** — Scenic loop over Tizi n'Aguelzim pass and summit.
+3. **4 Days Ouanoukrim & Toubkal** — Twin-peak challenge conquering Morocco's two highest summits.
+4. **6 Days Toubkal to Lac d'Ifni** — High-altitude trek combining the summit with the alpine waters of Lake Ifni.
+5. **5 Days Berber Valleys Tour** — Multi-valley trek across Azzaden, Imlil, and Imnane.
+6. **10 Days Grand Atlas Expedition** — The ultimate deep-mountain expedition across remote passes and peaks.
+
+### 1–2 Day Treks & Excursions
+7. **1 Day Imlil Excursion** — Guided village walk, mint tea in a Berber village, and traditional lunch.
+8. **2 Days Azzaden & Imnane Villages** — Overnight immersion connecting two dramatic High Atlas valleys.
+9. **1 Day Tizi Mzik Pass** — Panoramic day hike bridging Imlil and the Azzaden Valley.
+10. **1 Day Toudja & Talamrout** — Off-the-beaten-path ridge and valley walk.
+11. **1 Day Chamharouch Pilgrimage Walk** — Scenic trail to the famous white shrine beneath Mount Toubkal.
+12. **Ourika Valley Escape** — Lush river valley, waterfalls, and foothills exploration.
+13. **Sky Tour in Oukaïmeden** — High-altitude scenic mountain tour in Oukaïmeden (Morocco's alpine plateau).
+
+### Cultural Experience
+14. **Lunch with a Berber Family & Mint Tea** — Authentic home-hosted culinary experience in the Atlas foothills.
+
+---
+
+## 6. Page Structure & Core Features
+1. **Header / Navigation:**
+   - Minimalist sticky navbar with logo, clean links (`Experiences`, `Expeditions`, `Gallery`, `About`, `Contact`), and a `rounded-full` primary CTA button (`Book a Tour`).
+   - Transparent over the Hero, transitioning smoothly to `#FAF9F6/90` with `backdrop-blur-md` and `1px solid #E5DFD7` bottom border on scroll.
+2. **Home Page (`/`):**
+   - **Full-Bleed Editorial Hero:** Playfair Display headline, subtle dark gradient, Ken Burns image animation, and a floating pill search/filter bar (Filter by *Duration*, *Difficulty*, or *Category*).
+   - **Curated Tour Grid:** Clean category filter pills (`All`, `Multi-Day Treks`, `Day Excursions`, `Cultural`) displaying `rounded-2xl` tour cards with hover image zoom, duration badge, difficulty pill, and starting price placeholder.
+   - **Editorial Split Section (Brand Story):** Asymmetric layout showcasing the Berber hospitality ethos + animated overlapping photography.
+   - **Parallax Featured Banner:** Highlighting the *10 Days Grand Atlas Expedition* and *6 Days Toubkal to Lac d'Ifni*.
+   - **Visual Lookbook Strip (All 34 Images Preview):** Smooth horizontal marquee or bento mosaic showcasing the photography.
+   - **Trust / Why Wander With Us:** Minimalist 3-column hairline-bordered cards (Local Atlas Guides, Authentic Berber Hospitality, Tailor-Made Pacing).
+3. **Tour Detail Page (`/tours/[slug]`):**
+   - Asymmetric multi-photo header gallery using mapped assets from the 34 images + Lightbox.
+   - Left column: Serif title, quick metadata row (Duration, Elevation, Difficulty, Group Type), editorial overview, day-by-day expandable accordion itinerary, and Included / Not Included lists.
+   - Right column: **Sticky Booking / Inquiry Card** (`#FFFFFF`, `rounded-2xl`, `1px solid #E5DFD7`) with date picker, guest counter, dynamic price display (or "Request Custom Quote"), and direct **WhatsApp Booking** + **Email Inquiry** buttons.
+4. **Gallery Page (`/gallery`):**
+   - Dedicated editorial showcase of all **34 images** organized in a responsive masonry grid with category filter pills and fullscreen animated lightbox.
+5. **Contact / Custom Trip Page (`/contact`):**
+   - Minimalist inquiry form for custom Atlas itineraries, paired with WhatsApp quick-connect and Marrakech base details.
+6. **Footer:**
+   - Warm charcoal (`#181818`) or soft sand (`#F3EFEA`) footer with logo, navigation columns, direct contact links, and `moroccowanderers.com` copyright.
+
+---
+
+## 7. Execution Workflow
+1. Inspect the existing project directory and verify how the 34 images and logo are currently named.
+2. Scaffold the Tailwind theme tokens, Google Fonts (`Playfair Display` + `Plus Jakarta Sans`), and Framer Motion reusable animation primitives (`<Reveal>`, `<ParallaxImage>`, `<EditorialCard>`).
+3. Create `/src/data/tours.ts` and `/src/data/media.ts` cleanly mapping every single image.
+4. Build the Home, Tour Detail, Gallery, and Contact pages with responsive mobile-first layouts.
+5. Run `npm run build` to verify zero TypeScript, ESLint, or static-export errors.

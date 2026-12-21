@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-alabaster: #FAF9F6;
+  --color-sand: #F3EFEA;
+  --color-pure: #FFFFFF;
+  --color-charcoal: #181818;
+  --color-warm-gray: #6B6661;
+  --color-stone: #E5DFD7;
+  --color-accent: #2C2A29;
+  --color-terracotta: #B06C4E;
+  --color-terracotta-soft: #F5ECE7;
+  --color-olive: #5A634C;
+  --color-olive-soft: #EFF2EC;
+
+  --font-serif: var(--font-playfair), "Playfair Display", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF9F6;
+    color: #181818;
+  }
+
+  body {
+    background-color: #FAF9F6;
+    color: #181818;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: #E5DFD7;
+    color: #181818;
+  }
+}
+
+/* Editorial smooth marquee for lookbook strip */
+@keyframes lookbook-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-lookbook-marquee {
+  display: flex;
+  width: max-content;
+  animation: lookbook-marquee 95s linear infinite;
+}
+
+.animate-lookbook-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-lookbook-marquee {
+    animation: none;
+  }
+}
+
+/* Custom subtle scrollbars for filter strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
