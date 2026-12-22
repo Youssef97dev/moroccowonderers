@@ -310,7 +310,7 @@ export function HomeClient() {
         </div>
       </section>
 
-      {/* 2. CURATED TOUR GRID (14 EXPERIENCES) */}
+      {/* 2. CURATED TOUR GRID (13 EXPERIENCES) */}
       <section
         id="experiences"
         className="scroll-mt-20 bg-[#FAF9F6] py-20 sm:py-24 lg:py-28"
@@ -322,7 +322,7 @@ export function HomeClient() {
                 Curated Collection
               </p>
               <h2 className="mt-3 font-serif text-3xl sm:text-5xl text-[#181818] leading-[1.12]">
-                Fourteen journeys across the High Atlas.
+                Thirteen journeys across the High Atlas.
               </h2>
             </div>
 
@@ -401,7 +401,7 @@ export function HomeClient() {
                 No itineraries match that exact combination.
               </p>
               <p className="mt-2 text-sm text-[#6B6661]">
-                Reset the filters to view all 14 curated High Atlas experiences,
+                Reset the filters to view all {TOURS.length} curated High Atlas experiences,
                 or ask us to tailor a bespoke itinerary.
               </p>
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
@@ -410,7 +410,7 @@ export function HomeClient() {
                   onClick={resetFilters}
                   className="rounded-full bg-[#181818] px-6 py-2.5 text-xs font-medium text-[#FAF9F6] hover:bg-[#2C2A29] transition-colors cursor-pointer"
                 >
-                  View All 14 Experiences
+                  View All {TOURS.length} Experiences
                 </button>
                 <Link
                   href="/contact"

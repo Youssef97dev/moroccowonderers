@@ -7,7 +7,12 @@ export type TourCategory =
 
 export type TourDifficulty = "Easy" | "Moderate" | "Challenging" | "Expedition";
 
-export type DurationBucket = "All" | "1 Day" | "2–3 Days" | "4–6 Days" | "7+ Days";
+export type DurationBucket =
+  | "All"
+  | "1 Day"
+  | "2–3 Days"
+  | "4–6 Days"
+  | "7+ Days";
 
 export interface ItineraryDay {
   day: number;
@@ -141,7 +146,8 @@ export const TOURS: Tour[] = [
     slug: "3-days-toubkal-pass-aguelzim",
     title: "3 Days Toubkal Pass from Aguelzim",
     shortTitle: "Toubkal via Aguelzim",
-    tagline: "A refined scenic loop via the Azzaden Valley and 3,560m Aguelzim Pass.",
+    tagline:
+      "A refined scenic loop via the Azzaden Valley and 3,560m Aguelzim Pass.",
     summary:
       "Trade the out-and-back trail for a gentler acclimatization loop over Tizi Mzik, Azib Tamsoult, and Tizi n'Aguelzim before summiting Toubkal.",
     editorialOverview: [
@@ -211,7 +217,8 @@ export const TOURS: Tour[] = [
     slug: "4-days-ouanoukrim-toubkal",
     title: "4 Days Ouanoukrim & Toubkal",
     shortTitle: "Ouanoukrim & Toubkal",
-    tagline: "Conquer Morocco's two highest 4,000-meter massifs in one alpine journey.",
+    tagline:
+      "Conquer Morocco's two highest 4,000-meter massifs in one alpine journey.",
     summary:
       "A rewarding twin-peak expedition combining Mount Toubkal (4,167m) with the dramatic twin granite spires of Ouanoukrim — Timesguida (4,089m) and Ras (4,083m).",
     editorialOverview: [
@@ -288,7 +295,8 @@ export const TOURS: Tour[] = [
     slug: "6-days-toubkal-lac-difni",
     title: "6 Days Toubkal to Lac d'Ifni",
     shortTitle: "Toubkal to Lac d'Ifni",
-    tagline: "From the 4,167m summit down to the emerald alpine sanctuary of Lake Ifni.",
+    tagline:
+      "From the 4,167m summit down to the emerald alpine sanctuary of Lake Ifni.",
     summary:
       "Morocco's most poetic high-altitude traverse, uniting the summit of Mount Toubkal with the secluded turquoise waters of Lac d'Ifni.",
     editorialOverview: [
@@ -382,7 +390,8 @@ export const TOURS: Tour[] = [
     slug: "5-days-berber-valleys-tour",
     title: "5 Days Berber Valleys Tour",
     shortTitle: "Berber Valleys Tour",
-    tagline: "Slow luxury trekking through Azzaden, Imlil, and the timeless Imnane Valley.",
+    tagline:
+      "Slow luxury trekking through Azzaden, Imlil, and the timeless Imnane Valley.",
     summary:
       "An immersive five-day village-to-village journey weaving across lush terraced valleys, red-earth kasbahs, and high panoramic cols without extreme altitude.",
     editorialOverview: [
@@ -468,7 +477,8 @@ export const TOURS: Tour[] = [
     slug: "10-days-grand-atlas-expedition",
     title: "10 Days Grand Atlas Expedition",
     shortTitle: "Grand Atlas Expedition",
-    tagline: "The definitive deep-mountain crossing across Morocco's remotest passes and peaks.",
+    tagline:
+      "The definitive deep-mountain crossing across Morocco's remotest passes and peaks.",
     summary:
       "Our flagship ten-day High Atlas odyssey linking ancient shepherd plateaus, Toubkal (4,167m), Lac d'Ifni, and untouched alpine valleys.",
     editorialOverview: [
@@ -594,7 +604,8 @@ export const TOURS: Tour[] = [
     slug: "1-day-imlil-excursion",
     title: "1 Day Imlil Excursion",
     shortTitle: "Imlil Day Excursion",
-    tagline: "Walnut groves, village paths, and warm mint tea beneath Toubkal's peaks.",
+    tagline:
+      "Walnut groves, village paths, and warm mint tea beneath Toubkal's peaks.",
     summary:
       "An effortless one-day escape from Marrakech into the heart of Imlil for a guided Berber village walk, waterfall visit, and terraced mountain lunch.",
     editorialOverview: [
@@ -613,8 +624,8 @@ export const TOURS: Tour[] = [
     primaryCategory: "Day Excursions",
     badge: { label: "Day Trip · Easy", tone: "olive" },
     featured: true,
-    coverImageId: "01",
-    galleryImageIds: ["01", "03", "18", "30", "15"],
+    coverImageId: "59",
+    galleryImageIds: ["59", "60", "61", "62"],
     highlights: [
       "Scenic 90-minute private transfer through Asni and the Moulay Brahim gorge",
       "Gentle 2–3 hour guided walk through Aroumd, orchards, and Imlil waterfall",
@@ -647,7 +658,8 @@ export const TOURS: Tour[] = [
     slug: "2-days-azzaden-imnane-villages",
     title: "2 Days Azzaden & Imnane Villages",
     shortTitle: "Azzaden & Imnane",
-    tagline: "Two dramatic High Atlas valleys connected by an overnight mountain sanctuary.",
+    tagline:
+      "Two dramatic High Atlas valleys connected by an overnight mountain sanctuary.",
     summary:
       "A rich overnight immersion linking the ochre villages of Azzaden with the dramatic stone amphitheater of the Imnane Valley.",
     editorialOverview: [
@@ -707,7 +719,8 @@ export const TOURS: Tour[] = [
     slug: "1-day-tizi-mzik-pass",
     title: "1 Day Tizi Mzik Pass",
     shortTitle: "Tizi Mzik Pass",
-    tagline: "Sweeping ridge vistas bridging Imlil and the luminous Azzaden Valley.",
+    tagline:
+      "Sweeping ridge vistas bridging Imlil and the luminous Azzaden Valley.",
     summary:
       "The finest one-day ridge hike in the High Atlas, climbing smoothly to 2,489 meters for panoramic views over two dramatic valleys.",
     editorialOverview: [
@@ -725,8 +738,8 @@ export const TOURS: Tour[] = [
     categories: ["Day Excursions"],
     primaryCategory: "Day Excursions",
     badge: { label: "Panoramic Hike", tone: "olive" },
-    coverImageId: "05",
-    galleryImageIds: ["05", "02", "08", "33", "18"],
+    coverImageId: "35",
+    galleryImageIds: ["35", "36", "37", "38"],
     highlights: [
       "Reach 2,489m altitude with commanding views of Toubkal and Azzaden",
       "Freshly brewed mint tea and seasonal mountain picnic at the pass",
@@ -749,10 +762,7 @@ export const TOURS: Tour[] = [
       "Fresh mountain lunch & mint tea",
       "Spring water & trail snacks",
     ],
-    notIncluded: [
-      "Personal hiking boots and poles",
-      "Gratuities",
-    ],
+    notIncluded: ["Personal hiking boots and poles", "Gratuities"],
     bestSeason: "March – November",
   },
   {
@@ -801,17 +811,15 @@ export const TOURS: Tour[] = [
       "Artisanal mountain picnic lunch & mint tea",
       "Purified water",
     ],
-    notIncluded: [
-      "Personal hiking gear",
-      "Gratuities",
-    ],
+    notIncluded: ["Personal hiking gear", "Gratuities"],
     bestSeason: "March – November",
   },
   {
     slug: "1-day-chamharouch-pilgrimage-walk",
     title: "1 Day Chamharouch Pilgrimage Walk",
     shortTitle: "Chamharouch Walk",
-    tagline: "Follow the historic mountain trail to the whitewashed shrine beneath Toubkal.",
+    tagline:
+      "Follow the historic mountain trail to the whitewashed shrine beneath Toubkal.",
     summary:
       "A soul-stirring day walk tracing the upper Mizane Valley to the storied white boulder shrine of Sidi Chamharouch at 2,310 meters.",
     editorialOverview: [
@@ -829,8 +837,8 @@ export const TOURS: Tour[] = [
     categories: ["Day Excursions", "Cultural & Family"],
     primaryCategory: "Day Excursions",
     badge: { label: "Heritage Trail", tone: "olive" },
-    coverImageId: "26",
-    galleryImageIds: ["26", "22", "09", "01", "18"],
+    coverImageId: "39",
+    galleryImageIds: ["39", "40", "41", "42", "43", "44", "45"],
     highlights: [
       "Walk the iconic lower Toubkal trail without an overnight stay",
       "Discover the legends and mountain architecture of Sidi Chamharouch (2,310m)",
@@ -853,68 +861,15 @@ export const TOURS: Tour[] = [
       "Riverside Berber lunch & mint tea",
       "Spring water",
     ],
-    notIncluded: [
-      "Personal expenses & gratuities",
-    ],
-    bestSeason: "Year-round",
-  },
-  {
-    slug: "ourika-valley-escape",
-    title: "Ourika Valley Escape",
-    shortTitle: "Ourika Valley Escape",
-    tagline: "Lush riverbanks, canyon waterfalls, and cool Atlas foothills just outside Marrakech.",
-    summary:
-      "A restorative day escape following the Ourika River to scenic canyon waterfalls, saffron gardens, and riverside dining in the foothills.",
-    editorialOverview: [
-      "When Marrakech warms under the midday sun, the lush Ourika Valley offers an immediate sanctuary of rushing alpine water, shaded poplars, and cool red-cliff canyons.",
-      "Your private guide leads you away from the busiest viewpoints along quieter footpath climbs to refreshing waterfalls before an unhurried riverside lunch beneath the peaks.",
-    ],
-    durationLabel: "1 Day (Full Day)",
-    durationDays: 1,
-    durationBucket: "1 Day",
-    elevation: "1,500m",
-    difficulty: "Easy",
-    groupType: "Private Day Trip",
-    departure: "Marrakech",
-    startingPriceEur: 80,
-    categories: ["Day Excursions", "Cultural & Family"],
-    primaryCategory: "Day Excursions",
-    badge: { label: "Day Trip · Easy", tone: "olive" },
-    coverImageId: "15",
-    galleryImageIds: ["15", "16", "01", "33", "12"],
-    highlights: [
-      "Guided hike to the cool cascading waterfalls of Setti Fatma & Ourika canyons",
-      "Optional visit to an organic aromatic & saffron garden in the foothills",
-      "Unhurried riverside lunch shaded by weeping willows and poplars",
-      "Only 60 minutes from Marrakech—effortless luxury day escape",
-    ],
-    itinerary: [
-      {
-        day: 1,
-        title: "Marrakech → Ourika Valley → Canyon Waterfalls → Marrakech",
-        elevation: "900m → 1,500m",
-        walkingTime: "2–3 hours (relaxed)",
-        description:
-          "Morning private pickup from Marrakech. Follow the winding Ourika River past Berber hillside villages to Setti Fatma, hike with your local mountain guide to the scenic upper cascades, and unwind over a leisurely riverside lunch before returning to Marrakech.",
-      },
-    ],
-    included: [
-      "Private chauffeur-driven transfer from Marrakech",
-      "Licensed local mountain guide for the waterfall hike",
-      "Riverside traditional lunch & mint tea",
-      "Bottled spring water",
-    ],
-    notIncluded: [
-      "Optional garden entry fees & personal purchases",
-      "Gratuities",
-    ],
+    notIncluded: ["Personal expenses & gratuities"],
     bestSeason: "Year-round",
   },
   {
     slug: "sky-tour-oukaimeden",
     title: "Sky Tour in Oukaïmeden",
     shortTitle: "Oukaïmeden Sky Tour",
-    tagline: "Wide alpine horizons, prehistoric carvings, and crisp mountain air at 2,600 meters.",
+    tagline:
+      "Wide alpine horizons, prehistoric carvings, and crisp mountain air at 2,600 meters.",
     summary:
       "Ascend by scenic mountain road to Morocco's highest alpine plateau for crisp ridge walks, Bronze Age petroglyphs, and sweeping sky-high panoramas.",
     editorialOverview: [
@@ -932,8 +887,21 @@ export const TOURS: Tour[] = [
     categories: ["Day Excursions"],
     primaryCategory: "Day Excursions",
     badge: { label: "High Plateau", tone: "olive" },
-    coverImageId: "11",
-    galleryImageIds: ["11", "06", "24", "31", "19"],
+    coverImageId: "47",
+    galleryImageIds: [
+      "47",
+      "48",
+      "49",
+      "50",
+      "51",
+      "52",
+      "53",
+      "54",
+      "55",
+      "56",
+      "57",
+      "58",
+    ],
     highlights: [
       "Effortless ascent to 2,600m+ alpine scenery with sweeping mountain panoramas",
       "Guided discovery of ancient Bronze Age Berber petroglyphs",
@@ -943,7 +911,8 @@ export const TOURS: Tour[] = [
     itinerary: [
       {
         day: 1,
-        title: "Marrakech → Oukaïmeden Plateau (2,600m) → Ridge Walk → Marrakech",
+        title:
+          "Marrakech → Oukaïmeden Plateau (2,600m) → Ridge Walk → Marrakech",
         elevation: "2,600m → 2,750m",
         walkingTime: "2–3 hours (flexible)",
         description:
@@ -956,17 +925,16 @@ export const TOURS: Tour[] = [
       "Mountain lunch & traditional mint tea",
       "Bottled spring water",
     ],
-    notIncluded: [
-      "Optional seasonal ski/chairlift passes",
-      "Gratuities",
-    ],
-    bestSeason: "Year-round (snowy alpine scenery Jan – March; wildflowers May – June)",
+    notIncluded: ["Optional seasonal ski/chairlift passes", "Gratuities"],
+    bestSeason:
+      "Year-round (snowy alpine scenery Jan – March; wildflowers May – June)",
   },
   {
     slug: "lunch-with-a-berber-family",
     title: "Lunch with a Berber Family & Mint Tea",
     shortTitle: "Berber Family Lunch",
-    tagline: "Authentic Amazigh warmth, slow-cooked clay-pot tagine, and quiet Atlas views.",
+    tagline:
+      "Authentic Amazigh warmth, slow-cooked clay-pot tagine, and quiet Atlas views.",
     summary:
       "Step inside a traditional earthen Berber home in the High Atlas foothills for ceremonial mint tea, warm bread baking, and a heartfelt home-hosted lunch.",
     editorialOverview: [
@@ -985,8 +953,8 @@ export const TOURS: Tour[] = [
     primaryCategory: "Cultural & Family",
     badge: { label: "Cultural · Easy", tone: "olive" },
     featured: true,
-    coverImageId: "21",
-    galleryImageIds: ["21", "22", "18", "04", "03", "30"],
+    coverImageId: "46",
+    galleryImageIds: ["46", "22", "18", "04", "03", "30"],
     highlights: [
       "Warm, genuine welcome inside a private Berber family home in the Atlas",
       "Ceremonial mint tea pouring, fresh tafarnout flatbread, and seasonal tagine",
@@ -996,7 +964,8 @@ export const TOURS: Tour[] = [
     itinerary: [
       {
         day: 1,
-        title: "Marrakech → Atlas Foothills Village → Home-Hosted Lunch & Mint Tea",
+        title:
+          "Marrakech → Atlas Foothills Village → Home-Hosted Lunch & Mint Tea",
         elevation: "1,750m",
         walkingTime: "Optional 45-min village stroll",
         description:

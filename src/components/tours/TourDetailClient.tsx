@@ -605,7 +605,7 @@ export function TourDetailClient({
               href="/#experiences"
               className="text-xs font-medium text-[#181818] underline underline-offset-4"
             >
-              View All 14 Experiences
+              View All 13 Experiences
             </Link>
           </Reveal>
 

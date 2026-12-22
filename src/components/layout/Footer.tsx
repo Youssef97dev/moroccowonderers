@@ -32,7 +32,6 @@ const DAY_AND_CULTURE_LINKS = [
   { label: "1 Day Imlil Excursion", href: "/tours/1-day-imlil-excursion" },
   { label: "5 Days Berber Valleys Tour", href: "/tours/5-days-berber-valleys-tour" },
   { label: "1 Day Tizi Mzik Pass", href: "/tours/1-day-tizi-mzik-pass" },
-  { label: "Ourika Valley Escape", href: "/tours/ourika-valley-escape" },
   {
     label: "Lunch with a Berber Family",
     href: "/tours/lunch-with-a-berber-family",
@@ -131,7 +130,7 @@ export function Footer() {
                   href="/#experiences"
                   className="hover:text-white transition-colors"
                 >
-                  All 14 Experiences
+                  All 13 Experiences
                 </Link>
               </li>
               <li>

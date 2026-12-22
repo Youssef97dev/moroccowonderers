@@ -167,7 +167,7 @@ export function GalleryClient() {
               href="/#experiences"
               className="inline-flex items-center gap-2 rounded-full border border-[#E5DFD7] bg-white px-6 py-3 text-xs font-medium text-[#181818] hover:border-[#181818] transition-colors"
             >
-              Browse 14 Experiences
+              Browse 13 Experiences
             </Link>
             <Link
               href="/contact"
