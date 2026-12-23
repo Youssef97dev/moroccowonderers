@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight, Mail, MapPin, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { BRAND_LOGO } from "@/data/media";
 import { siteConfig, buildWhatsAppUrl } from "@/data/site";
 
@@ -77,6 +77,13 @@ export function Footer() {
               >
                 <Mail className="h-3.5 w-3.5 text-[#B06C4E]" strokeWidth={1.5} />
                 <span>{siteConfig.email}</span>
+              </a>
+              <a
+                href={`tel:${siteConfig.phoneHref}`}
+                className="flex items-center gap-2.5 hover:text-white transition-colors"
+              >
+                <Phone className="h-3.5 w-3.5 text-[#B06C4E]" strokeWidth={1.5} />
+                <span>{siteConfig.phoneDisplay}</span>
               </a>
             </div>
           </div>

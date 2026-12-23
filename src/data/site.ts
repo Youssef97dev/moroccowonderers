@@ -10,9 +10,10 @@ export const siteConfig = {
   tagline: "Private High Atlas Expeditions & Berber Hospitality",
   description:
     "Editorial luxury trekking, Mount Toubkal summit ascents, and private Berber valley expeditions departing from Marrakech and Imlil with certified local Atlas guides.",
-  email: "hello@moroccowanderers.com",
-  phoneDisplay: "+212 6 00 00 00 00",
-  whatsappNumber: "212600000000",
+  email: "moroccowanderers01@gmail.com",
+  phoneDisplay: "+212 706-718073",
+  phoneHref: "+212706718073",
+  whatsappNumber: "212706718073",
   baseLocation: "Marrakech & Imlil Valley, High Atlas, Morocco",
   address: {
     street: "Route d'Imlil, Marrakech-Safi",

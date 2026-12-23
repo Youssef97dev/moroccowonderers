@@ -19,7 +19,11 @@ export interface MediaAsset {
   /** CSS object-position to preserve the focal subject on wider crops */
   focalPoint: string;
   /** Suggested masonry aspect rhythm on /gallery */
-  aspectClass: "aspect-[3/4]" | "aspect-[4/5]" | "aspect-[9/13]" | "aspect-[4/4]";
+  aspectClass:
+    | "aspect-[3/4]"
+    | "aspect-[4/5]"
+    | "aspect-[9/13]"
+    | "aspect-[4/4]";
 }
 
 export const BRAND_LOGO = {
@@ -209,7 +213,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 720,
     height: 1280,
     alt: "Snow-streaked slopes of Mount Toubkal rising into a cobalt sky",
-    caption: "North Africa's highest massif standing crisp against cobalt skies",
+    caption:
+      "North Africa's highest massif standing crisp against cobalt skies",
     location: "Mount Toubkal, 4,167m",
     category: "Summits & Peaks",
     focalPoint: "50% 60%",
@@ -430,7 +435,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 960,
     height: 1280,
     alt: "Terracotta Berber kasbah rooftop looking down into an emerald Atlas valley",
-    caption: "Sun-warmed kasbah terrace suspended above verdant terraced fields",
+    caption:
+      "Sun-warmed kasbah terrace suspended above verdant terraced fields",
     location: "Berber Valleys",
     category: "Berber Valleys",
     focalPoint: "50% 55%",
@@ -482,7 +488,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 960,
     height: 1280,
     alt: "Turquoise alpine waters of Lac d'Ifni cradled by rose-lit High Atlas peaks",
-    caption: "Dusk settling over the emerald alpine basin of Lac d'Ifni at 2,295m",
+    caption:
+      "Dusk settling over the emerald alpine basin of Lac d'Ifni at 2,295m",
     location: "Lac d'Ifni, 2,295m",
     category: "Waterfalls & Lakes",
     focalPoint: "50% 60%",
@@ -495,7 +502,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 2268,
     height: 4032,
     alt: "Rocky mountain trail ascending through juniper-dotted slopes toward Tizi Mzik Pass",
-    caption: "Sunlit juniper slopes climbing steadily toward the crest of Tizi Mzik Pass",
+    caption:
+      "Sunlit juniper slopes climbing steadily toward the crest of Tizi Mzik Pass",
     location: "Tizi Mzik Pass, 2,489m",
     category: "Trails & Passes",
     focalPoint: "50% 60%",
@@ -521,7 +529,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 720,
     height: 1280,
     alt: "Sweeping view from Tizi Mzik Pass over terracotta hillsides and layered valleys of the Azzaden foothills",
-    caption: "Red-ochre ridges and distant plains unfolding from the summit of Tizi Mzik",
+    caption:
+      "Red-ochre ridges and distant plains unfolding from the summit of Tizi Mzik",
     location: "Tizi Mzik Pass, 2,489m",
     category: "Trails & Passes",
     focalPoint: "50% 60%",
@@ -534,7 +543,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 720,
     height: 1280,
     alt: "Elevated view from Tizi Mzik overlooking terraced Berber villages in the Imlil valley and towering Atlas peaks",
-    caption: "Looking back over Imlil's terraced hamlets and the surrounding High Atlas amphitheater",
+    caption:
+      "Looking back over Imlil's terraced hamlets and the surrounding High Atlas amphitheater",
     location: "Tizi Mzik Overlook",
     category: "Berber Valleys",
     focalPoint: "50% 55%",
@@ -547,7 +557,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 720,
     height: 1280,
     alt: "Rocky trail ascending toward Sidi Chamharouch beneath drifting mountain mist and sunlit High Atlas ridges",
-    caption: "Morning mist drifting across jagged ridges along the Sidi Chamharouch trail",
+    caption:
+      "Morning mist drifting across jagged ridges along the Sidi Chamharouch trail",
     location: "Sidi Chamharouch Trail",
     category: "Trails & Passes",
     focalPoint: "50% 55%",
@@ -560,7 +571,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 720,
     height: 1280,
     alt: "Beams of morning sunlight breaking over mist-veiled peaks behind giant boulders on the Sidi Chamharouch ascent",
-    caption: "Sunbeams pouring through mountain mist above granite boulders near Chamharouch",
+    caption:
+      "Sunbeams pouring through mountain mist above granite boulders near Chamharouch",
     location: "Sidi Chamharouch Trail",
     category: "Trails & Passes",
     focalPoint: "50% 55%",
@@ -573,7 +585,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 720,
     height: 1280,
     alt: "Foaming mountain river rushing over massive boulders below the stone cafés of Sidi Chamharouch",
-    caption: "Snowmelt rapids tumbling through boulder-strewn channels at Sidi Chamharouch",
+    caption:
+      "Snowmelt rapids tumbling through boulder-strewn channels at Sidi Chamharouch",
     location: "Sidi Chamharouch, 2,310m",
     category: "Waterfalls & Lakes",
     focalPoint: "50% 60%",
@@ -586,7 +599,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 720,
     height: 1280,
     alt: "The whitewashed shrine of Sidi Chamharouch nestled among giant boulders and towering Atlas cliffs above a rushing stream",
-    caption: "The iconic whitewashed pilgrimage shrine of Sidi Chamharouch beneath towering rock walls",
+    caption:
+      "The iconic whitewashed pilgrimage shrine of Sidi Chamharouch beneath towering rock walls",
     location: "Sidi Chamharouch, 2,310m",
     category: "Hospitality & Culture",
     focalPoint: "50% 52%",
@@ -599,7 +613,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 720,
     height: 1280,
     alt: "Narrow stone alley lined with traditional Berber shelters in Sidi Chamharouch framing a steep Atlas peak",
-    caption: "Quiet stone passages and reed-roofed shelters tucked into the hamlet of Sidi Chamharouch",
+    caption:
+      "Quiet stone passages and reed-roofed shelters tucked into the hamlet of Sidi Chamharouch",
     location: "Sidi Chamharouch",
     category: "Hospitality & Culture",
     focalPoint: "50% 55%",
@@ -612,7 +627,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 720,
     height: 1280,
     alt: "Wide view of the Sidi Chamharouch gorge showing the whitewashed shrine, riverside cafés, and towering granite cliff face",
-    caption: "Monumental Atlas cliffs towering above the riverside settlement of Sidi Chamharouch",
+    caption:
+      "Monumental Atlas cliffs towering above the riverside settlement of Sidi Chamharouch",
     location: "Sidi Chamharouch, 2,310m",
     category: "Berber Valleys",
     focalPoint: "50% 58%",
@@ -625,7 +641,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 720,
     height: 1280,
     alt: "Mountain goats grazing along the rocky trail to Sidi Chamharouch with snow-dusted High Atlas peaks and clouds behind",
-    caption: "Herds of Atlas goats along the approach trail facing snow-dusted Toubkal peaks",
+    caption:
+      "Herds of Atlas goats along the approach trail facing snow-dusted Toubkal peaks",
     location: "Sidi Chamharouch Trail",
     category: "Summits & Peaks",
     focalPoint: "50% 52%",
@@ -638,7 +655,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 719,
     height: 1280,
     alt: "Travelers sharing steaming Berber tagine, fresh bread, and mint tea inside a cozy High Atlas guesthouse",
-    caption: "Warm Amazigh hospitality over steaming tagine and fresh mountain bread",
+    caption:
+      "Warm Amazigh hospitality over steaming tagine and fresh mountain bread",
     location: "Oukaïmeden & Atlas Foothills",
     category: "Hospitality & Culture",
     focalPoint: "50% 60%",
@@ -651,7 +669,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 719,
     height: 1280,
     alt: "Lush green valley framed by steep hillsides opening toward snow-capped High Atlas summits under blue sky",
-    caption: "Verdant mountain corridors climbing toward snow-dusted High Atlas peaks",
+    caption:
+      "Verdant mountain corridors climbing toward snow-dusted High Atlas peaks",
     location: "Oukaïmeden Approach",
     category: "Summits & Peaks",
     focalPoint: "50% 55%",
@@ -664,7 +683,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 720,
     height: 1280,
     alt: "Terracotta Berber village and sandstone minaret tucked among autumn-tinted groves beneath towering Atlas cliffs",
-    caption: "Village minarets and walnut canopies cradled below sheer granite massifs",
+    caption:
+      "Village minarets and walnut canopies cradled below sheer granite massifs",
     location: "Atlas Foothills Village",
     category: "Berber Valleys",
     focalPoint: "50% 60%",
@@ -677,7 +697,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 720,
     height: 1280,
     alt: "Earthen rooftop terrace overlooking sunlit Berber orchards and snow-dusted mountain crests",
-    caption: "Morning light breaking across earthen rooftops and high alpine ridges",
+    caption:
+      "Morning light breaking across earthen rooftops and high alpine ridges",
     location: "High Atlas Terrace",
     category: "Hospitality & Culture",
     focalPoint: "50% 55%",
@@ -690,7 +711,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 719,
     height: 1280,
     alt: "Wide panoramic vista over terraced mountain villages toward a dramatic jagged High Atlas peak under cobalt sky",
-    caption: "Clear alpine air and crisp horizons sweeping across the High Atlas massif",
+    caption:
+      "Clear alpine air and crisp horizons sweeping across the High Atlas massif",
     location: "Oukaïmeden Ridge",
     category: "Summits & Peaks",
     focalPoint: "50% 55%",
@@ -716,7 +738,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 720,
     height: 1280,
     alt: "Sweeping alpine peaks crowned with snow and wispy white clouds soaring above forested valleys",
-    caption: "Sky-high panoramas from the sunlit slopes of the Oukaïmeden plateau",
+    caption:
+      "Sky-high panoramas from the sunlit slopes of the Oukaïmeden plateau",
     location: "Oukaïmeden Plateau, 2,650m",
     category: "Summits & Peaks",
     focalPoint: "50% 50%",
@@ -729,7 +752,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 720,
     height: 1280,
     alt: "Tiered earthen Berber village perched on a sunlit ridge above walnut groves with snowy peaks behind",
-    caption: "Sun-warmed Berber dwellings cascading down the mountainside beneath snowy crags",
+    caption:
+      "Sun-warmed Berber dwellings cascading down the mountainside beneath snowy crags",
     location: "High Atlas Berber Hamlet",
     category: "Berber Valleys",
     focalPoint: "50% 60%",
@@ -742,7 +766,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 720,
     height: 1280,
     alt: "Hillside Berber village framed between steep canyon cliffs and cloud-crowned snow-dusted summits",
-    caption: "Ancient hillside villages framed by sheer stone walls and high snowy passes",
+    caption:
+      "Ancient hillside villages framed by sheer stone walls and high snowy passes",
     location: "Berber Foothills",
     category: "Berber Valleys",
     focalPoint: "50% 55%",
@@ -755,7 +780,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 720,
     height: 1280,
     alt: "Wooden mountain lodge terrace perched on rocky cliffs looking across a Berber village and snowy Atlas peaks",
-    caption: "Elevated cedar balconies overlooking terraced villages and snow-streaked summits",
+    caption:
+      "Elevated cedar balconies overlooking terraced villages and snow-streaked summits",
     location: "Atlas Mountain Lodge",
     category: "Hospitality & Culture",
     focalPoint: "50% 58%",
@@ -768,7 +794,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 703,
     height: 1280,
     alt: "Green-roofed kasbah tower and earthen lodges surrounded by autumn foliage beneath a mountain waterfall and snowy ridge",
-    caption: "A heritage kasbah nestled below autumn orchards, alpine cascades, and snowlines",
+    caption:
+      "A heritage kasbah nestled below autumn orchards, alpine cascades, and snowlines",
     location: "High Atlas Kasbah Valley",
     category: "Berber Valleys",
     focalPoint: "50% 55%",
@@ -781,7 +808,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 720,
     height: 1280,
     alt: "Three hikers walking along a rocky mountain streambed illuminated by sunbeams toward snow-capped peaks",
-    caption: "Sunlight streaming across the rocky river trail beneath cloud-wrapped summits",
+    caption:
+      "Sunlight streaming across the rocky river trail beneath cloud-wrapped summits",
     location: "Oukaïmeden & Mizane Trail",
     category: "Trails & Passes",
     focalPoint: "50% 62%",
@@ -794,7 +822,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 719,
     height: 1280,
     alt: "Trekkers traversing a stone-lined alpine streambed toward golden autumn poplars and snowy High Atlas ridges",
-    caption: "Crisp morning pacing across stone riverbeds toward golden poplars and high peaks",
+    caption:
+      "Crisp morning pacing across stone riverbeds toward golden poplars and high peaks",
     location: "High Atlas River Trail",
     category: "Trails & Passes",
     focalPoint: "50% 65%",
@@ -807,7 +836,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 960,
     height: 1280,
     alt: "Verdant Imlil mountain valley framed by steep hillsides beneath bright clouds and blue Atlas skies",
-    caption: "Lush green mountain corridors winding into the heart of the Imlil valley",
+    caption:
+      "Lush green mountain corridors winding into the heart of the Imlil valley",
     location: "Imlil Valley",
     category: "Berber Valleys",
     focalPoint: "50% 40%",
@@ -820,7 +850,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 720,
     height: 1280,
     alt: "Tiered Berber village above golden autumn poplars and a mountain stream in the Imlil valley",
-    caption: "Golden autumn poplars and terraced Berber homes rising above the Imlil stream",
+    caption:
+      "Golden autumn poplars and terraced Berber homes rising above the Imlil stream",
     location: "Imlil Valley, 1,740m",
     category: "Berber Valleys",
     focalPoint: "50% 60%",
@@ -833,7 +864,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 720,
     height: 1280,
     alt: "Starry night sky above a flowing mountain stream and warmly lit hillside Berber village in Imlil",
-    caption: "Starlight and soft lantern glow above the mountain streams of Imlil at night",
+    caption:
+      "Starlight and soft lantern glow above the mountain streams of Imlil at night",
     location: "Imlil Valley",
     category: "Waterfalls & Lakes",
     focalPoint: "50% 55%",
@@ -846,7 +878,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 720,
     height: 1280,
     alt: "Hand holding a glass of amber Moroccan mint tea beside a rocky High Atlas stream near Imlil",
-    caption: "A well-earned glass of sweet Moroccan mint tea beside the rocky streams of Imlil",
+    caption:
+      "A well-earned glass of sweet Moroccan mint tea beside the rocky streams of Imlil",
     location: "Imlil Valley Trail",
     category: "Hospitality & Culture",
     focalPoint: "50% 55%",
@@ -859,7 +892,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 720,
     height: 1280,
     alt: "Two mountaineers celebrating beneath the iconic metal tripod at the summit of Mount Toubkal under clear blue skies",
-    caption: "Summit triumph beneath the iconic iron tripod at the roof of North Africa",
+    caption:
+      "Summit triumph beneath the iconic iron tripod at the roof of North Africa",
     location: "Mount Toubkal Summit, 4,167m",
     category: "Summits & Peaks",
     focalPoint: "50% 40%",
@@ -872,7 +906,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 720,
     height: 1280,
     alt: "Alpine trekker wearing a blue helmet and holding an ice axe on a snow-covered slope of Mount Toubkal",
-    caption: "Winter mountaineering on the snow-blanketed slopes of Jebel Toubkal",
+    caption:
+      "Winter mountaineering on the snow-blanketed slopes of Jebel Toubkal",
     location: "Mount Toubkal Winter Route",
     category: "Summits & Peaks",
     focalPoint: "50% 55%",
@@ -885,7 +920,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 720,
     height: 1280,
     alt: "Four trekkers hiking along a sunlit rocky mountain trail toward snow-capped High Atlas peaks",
-    caption: "Steady ascent along the rocky approach trail toward Mount Toubkal",
+    caption:
+      "Steady ascent along the rocky approach trail toward Mount Toubkal",
     location: "Toubkal Approach Trail",
     category: "Trails & Passes",
     focalPoint: "50% 60%",
@@ -898,7 +934,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 720,
     height: 1280,
     alt: "Star-filled night sky glowing above jagged snow-dusted peaks of the Toubkal massif",
-    caption: "Clear alpine starlight illuminating the snow-dusted ridges of Toubkal",
+    caption:
+      "Clear alpine starlight illuminating the snow-dusted ridges of Toubkal",
     location: "Toubkal Massif",
     category: "Summits & Peaks",
     focalPoint: "50% 58%",
@@ -911,7 +948,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 960,
     height: 1280,
     alt: "Trekker with a blue backpack pausing on a rocky high-altitude ridge overlooking vast High Atlas valleys",
-    caption: "High-altitude panoramas stretching across layered Atlas valleys from the Toubkal ridge",
+    caption:
+      "High-altitude panoramas stretching across layered Atlas valleys from the Toubkal ridge",
     location: "Mount Toubkal Ridge",
     category: "Trails & Passes",
     focalPoint: "40% 52%",
@@ -924,7 +962,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 960,
     height: 1280,
     alt: "Expedition base camp tents pitched beside a mountain stream between snow-lined slopes in the Toubkal valley",
-    caption: "High-altitude expedition camp nestled between snow-streaked slopes below Toubkal",
+    caption:
+      "High-altitude expedition camp nestled between snow-streaked slopes below Toubkal",
     location: "Toubkal Base Camp, 3,207m",
     category: "Summits & Peaks",
     focalPoint: "50% 62%",
@@ -937,7 +976,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 960,
     height: 1280,
     alt: "Trekkers in down jackets resting inside the warm wood-paneled dining hall of Refuge du Toubkal",
-    caption: "Warm wood-paneled shelter and camaraderie inside Refuge du Toubkal at 3,207m",
+    caption:
+      "Warm wood-paneled shelter and camaraderie inside Refuge du Toubkal at 3,207m",
     location: "Refuge du Toubkal, 3,207m",
     category: "Hospitality & Culture",
     focalPoint: "55% 48%",
@@ -950,7 +990,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 1179,
     height: 1459,
     alt: "Wooden High Atlas summit signpost in deep snow at Oukaïmeden marking elevations for Toubkal, Ouanoukrim, and surrounding peaks",
-    caption: "High Atlas summit signpost standing in deep winter snow above Oukaïmeden at 3,200m",
+    caption:
+      "High Atlas summit signpost standing in deep winter snow above Oukaïmeden at 3,200m",
     location: "Oukaïmeden Summit, 3,200m",
     category: "Trails & Passes",
     focalPoint: "50% 45%",
@@ -963,7 +1004,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 1179,
     height: 1450,
     alt: "Terracotta mountain lodges and frost-coated poplar trees overlooking snowdrifts in Oukaïmeden under crisp blue skies",
-    caption: "Frost-dusted poplars and terracotta lodges along the snowy plateau of Oukaïmeden",
+    caption:
+      "Frost-dusted poplars and terracotta lodges along the snowy plateau of Oukaïmeden",
     location: "Oukaïmeden Station, 2,650m",
     category: "Hospitality & Culture",
     focalPoint: "50% 52%",
@@ -976,7 +1018,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 1179,
     height: 1457,
     alt: "Expansive snow-covered Oukaïmeden plateau stretching toward glistening white High Atlas peaks under bright blue skies",
-    caption: "Untouched winter snowfields sweeping across the high Oukaïmeden plateau",
+    caption:
+      "Untouched winter snowfields sweeping across the high Oukaïmeden plateau",
     location: "Oukaïmeden Plateau, 2,650m",
     category: "Summits & Peaks",
     focalPoint: "50% 50%",
@@ -989,7 +1032,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 1179,
     height: 1460,
     alt: "Winter sun shining through wispy cirrus clouds over visitors walking across the snowy slopes of Oukaïmeden",
-    caption: "Crisp alpine sunshine and feathered skies above the winter snowfields of Oukaïmeden",
+    caption:
+      "Crisp alpine sunshine and feathered skies above the winter snowfields of Oukaïmeden",
     location: "Oukaïmeden Plateau",
     category: "Summits & Peaks",
     focalPoint: "50% 58%",
@@ -1002,7 +1046,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 1179,
     height: 1554,
     alt: "Elevated winter view across snow-blanketed ski slopes and chalets of Oukaïmeden beneath cloud-draped High Atlas peaks",
-    caption: "Blue-hour calm settling over the snowy ski bowl and alpine walls of Oukaïmeden",
+    caption:
+      "Blue-hour calm settling over the snowy ski bowl and alpine walls of Oukaïmeden",
     location: "Oukaïmeden Ski Bowl",
     category: "Summits & Peaks",
     focalPoint: "50% 52%",
@@ -1015,7 +1060,8 @@ export const GALLERY_MEDIA: MediaAsset[] = [
     width: 720,
     height: 1280,
     alt: "Starry twilight sky over a terracotta mosque minaret and glowing mountain village lights beneath snow-dusted High Atlas ridges",
-    caption: "Starlight and warm village glow below snow-dusted Atlas ridges at nightfall",
+    caption:
+      "Starlight and warm village glow below snow-dusted Atlas ridges at nightfall",
     location: "High Atlas Foothills",
     category: "Berber Valleys",
     focalPoint: "50% 52%",

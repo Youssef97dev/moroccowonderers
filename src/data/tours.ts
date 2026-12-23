@@ -236,7 +236,7 @@ export const TOURS: Tour[] = [
     categories: ["Toubkal Summits", "Multi-Day Treks"],
     primaryCategory: "Toubkal Summits",
     badge: { label: "Twin 4,000m Peaks", tone: "terracotta" },
-    coverImageId: "65",
+    coverImageId: "66",
     galleryImageIds: ["63", "64", "65", "66", "67", "68"],
     highlights: [
       "Bag three 4,000m+ peaks: Toubkal, Timesguida, and Ras Ouanoukrim",

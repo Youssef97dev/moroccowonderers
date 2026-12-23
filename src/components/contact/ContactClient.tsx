@@ -3,17 +3,21 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import {
+  AlertCircle,
   ArrowUpRight,
   CheckCircle2,
   Clock,
+  Loader2,
   Mail,
   MapPin,
   MessageCircle,
+  Phone,
   Send,
 } from "lucide-react";
 import { TOURS } from "@/data/tours";
 import { EDITORIAL_MEDIA } from "@/data/media";
 import { siteConfig, buildWhatsAppUrl, buildMailtoUrl } from "@/data/site";
+import { sendInquiryEmail } from "@/lib/emailjs";
 import { Reveal } from "@/components/motion/MotionPrimitives";
 
 export function ContactClient() {
@@ -23,6 +27,8 @@ export function ContactClient() {
   const [preferredDate, setPreferredDate] = useState("");
   const [guests, setGuests] = useState("2");
   const [notes, setNotes] = useState("");
+  const [isSending, setIsSending] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   const formattedMessage = [
@@ -44,9 +50,33 @@ export function ContactClient() {
     formattedMessage
   );
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setErrorMessage(null);
+    setIsSending(true);
+
+    try {
+      await sendInquiryEmail({
+        from_name: name.trim(),
+        from_email: email.trim(),
+        experience,
+        preferred_date: preferredDate || "Flexible",
+        guests,
+        estimated_price: "Custom Inquiry",
+        inquiry_type: "Contact Page Inquiry",
+        message: notes.trim(),
+        full_summary: formattedMessage,
+      });
+      setSubmitted(true);
+    } catch (err) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : "We could not send your message right now. Please try again or reach us via WhatsApp.";
+      setErrorMessage(msg);
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -186,13 +216,51 @@ export function ContactClient() {
                     />
                   </label>
 
+                  {errorMessage && (
+                    <div
+                      role="alert"
+                      className="flex items-start gap-3 rounded-xl border border-[#B06C4E]/30 bg-[#F5ECE7] p-4 text-xs leading-relaxed text-[#7A3F26]"
+                    >
+                      <AlertCircle
+                        className="mt-0.5 h-4 w-4 shrink-0 text-[#B06C4E]"
+                        strokeWidth={1.5}
+                      />
+                      <div className="space-y-1.5">
+                        <p>{errorMessage}</p>
+                        <p>
+                          You can also{" "}
+                          <a
+                            href={mailtoUrl}
+                            className="font-medium underline underline-offset-4 hover:text-[#181818]"
+                          >
+                            open your email app
+                          </a>{" "}
+                          or message us directly on WhatsApp.
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
                   <div className="flex flex-col sm:flex-row gap-3 pt-2">
                     <button
                       type="submit"
-                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#181818] px-7 py-3.5 text-sm font-medium text-[#FAF9F6] transition-colors hover:bg-[#2C2A29] cursor-pointer"
+                      disabled={isSending}
+                      className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#181818] px-7 py-3.5 text-sm font-medium text-[#FAF9F6] transition-colors hover:bg-[#2C2A29] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                     >
-                      <Send className="h-4 w-4" strokeWidth={1.5} />
-                      Prepare My Trip Inquiry
+                      {isSending ? (
+                        <>
+                          <Loader2
+                            className="h-4 w-4 animate-spin"
+                            strokeWidth={1.5}
+                          />
+                          Sending Inquiry...
+                        </>
+                      ) : (
+                        <>
+                          <Send className="h-4 w-4" strokeWidth={1.5} />
+                          Send Trip Inquiry
+                        </>
+                      )}
                     </button>
                     <a
                       href={whatsappUrl}
@@ -213,12 +281,13 @@ export function ContactClient() {
 
                   <div>
                     <h2 className="font-serif text-3xl text-[#181818]">
-                      Your itinerary brief is ready.
+                      Your trip inquiry has been sent.
                     </h2>
                     <p className="mt-2 text-sm leading-relaxed text-[#6B6661] font-light">
                       Thank you, <strong className="text-[#181818]">{name}</strong>.
-                      Choose your preferred direct channel below to deliver your
-                      prepared inquiry straight to our Marrakech mountain desk.
+                      Your message has been delivered to our Marrakech mountain
+                      desk ({siteConfig.email}). We will reply personally within
+                      a few hours.
                     </p>
                   </div>
 
@@ -234,24 +303,19 @@ export function ContactClient() {
                       className="inline-flex items-center gap-2 rounded-full bg-[#181818] px-7 py-3.5 text-sm font-medium text-[#FAF9F6] hover:bg-[#2C2A29] transition-colors"
                     >
                       <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
-                      Send via WhatsApp
+                      Continue on WhatsApp
                       <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
-                    </a>
-
-                    <a
-                      href={mailtoUrl}
-                      className="inline-flex items-center gap-2 rounded-full border border-[#E5DFD7] bg-white px-7 py-3.5 text-sm font-medium text-[#181818] hover:border-[#181818] transition-colors"
-                    >
-                      <Mail className="h-4 w-4" strokeWidth={1.5} />
-                      Open Email Client
                     </a>
 
                     <button
                       type="button"
-                      onClick={() => setSubmitted(false)}
-                      className="px-4 py-3 text-xs font-medium text-[#6B6661] underline underline-offset-4 hover:text-[#181818] cursor-pointer"
+                      onClick={() => {
+                        setSubmitted(false);
+                        setErrorMessage(null);
+                      }}
+                      className="rounded-full border border-[#E5DFD7] bg-white px-6 py-3.5 text-sm font-medium text-[#181818] hover:border-[#181818] transition-colors cursor-pointer"
                     >
-                      Edit Details
+                      Send Another Inquiry
                     </button>
                   </div>
                 </div>
@@ -274,6 +338,9 @@ export function ContactClient() {
                   Speak directly with our senior High Atlas lead guide in Imlil
                   for trail conditions, snow gear advice, or same-week
                   Marrakech departures.
+                </p>
+                <p className="mt-3 text-sm font-medium text-[#181818]">
+                  {siteConfig.phoneDisplay}
                 </p>
                 <a
                   href={buildWhatsAppUrl(
@@ -311,6 +378,24 @@ export function ContactClient() {
                         Private riad pickup across Marrakech Medina, Gueliz, and
                         Palmeraie, or direct trailhead greeting in Imlil (1,740m).
                       </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Phone
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#181818]"
+                      strokeWidth={1.5}
+                    />
+                    <div>
+                      <p className="font-medium text-[#181818]">
+                        Phone &amp; WhatsApp
+                      </p>
+                      <a
+                        href={`tel:${siteConfig.phoneHref}`}
+                        className="hover:text-[#181818] underline underline-offset-4"
+                      >
+                        {siteConfig.phoneDisplay}
+                      </a>
                     </div>
                   </div>
 

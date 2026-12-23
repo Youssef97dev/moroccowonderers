@@ -5,25 +5,30 @@ import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
+  AlertCircle,
   ArrowLeft,
   Calendar,
   Check,
+  CheckCircle2,
   ChevronDown,
   Clock,
   Compass,
   Images,
+  Loader2,
   Mail,
   MapPin,
   MessageCircle,
   Minus,
   Mountain,
   Plus,
+  Send,
   Users,
   X,
 } from "lucide-react";
 import type { Tour } from "@/data/tours";
 import { getMediaList } from "@/data/media";
-import { buildWhatsAppUrl, buildMailtoUrl } from "@/data/site";
+import { siteConfig, buildWhatsAppUrl, buildMailtoUrl } from "@/data/site";
+import { sendInquiryEmail } from "@/lib/emailjs";
 import {
   Reveal,
   EDITORIAL_EASE,
@@ -48,6 +53,15 @@ export function TourDetailClient({
   const [preferredDate, setPreferredDate] = useState<string>("");
   const [guests, setGuests] = useState<number>(2);
   const [customQuoteMode, setCustomQuoteMode] = useState<boolean>(false);
+
+  // Inline EmailJS Inquiry state
+  const [emailFormOpen, setEmailFormOpen] = useState<boolean>(false);
+  const [guestName, setGuestName] = useState<string>("");
+  const [guestEmail, setGuestEmail] = useState<string>("");
+  const [guestNotes, setGuestNotes] = useState<string>("");
+  const [emailSending, setEmailSending] = useState<boolean>(false);
+  const [emailSent, setEmailSent] = useState<boolean>(false);
+  const [emailError, setEmailError] = useState<string | null>(null);
 
   const toggleDay = (day: number) => {
     setOpenDays((prev) =>
@@ -79,6 +93,48 @@ export function TourDetailClient({
     `Inquiry: ${tour.title} (${guests} guests)`,
     inquiryMessage
   );
+
+  const handleTourEmailSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setEmailError(null);
+    setEmailSending(true);
+
+    const fullSummary = [
+      inquiryMessage,
+      `Name: ${guestName.trim()}`,
+      `Email: ${guestEmail.trim()}`,
+      guestNotes.trim() ? `Notes: ${guestNotes.trim()}` : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+    try {
+      await sendInquiryEmail({
+        from_name: guestName.trim(),
+        from_email: guestEmail.trim(),
+        experience: `${tour.title} (${tour.durationLabel})`,
+        preferred_date: preferredDate || "Flexible",
+        guests: String(guests),
+        estimated_price: customQuoteMode
+          ? "Custom Quote"
+          : `€${totalEstimate} (€${perGuestPrice}/guest)`,
+        inquiry_type: customQuoteMode
+          ? "Custom Tour Quote"
+          : "Tour Booking Estimate",
+        message: guestNotes.trim(),
+        full_summary: fullSummary,
+      });
+      setEmailSent(true);
+    } catch (err) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : "We could not send your inquiry right now. Please try WhatsApp or direct email.";
+      setEmailError(msg);
+    } finally {
+      setEmailSending(false);
+    }
+  };
 
   const badgeStyles =
     tour.badge?.tone === "terracotta" ||
@@ -564,14 +620,147 @@ export function TourDetailClient({
                   Book via WhatsApp
                 </a>
 
-                <a
-                  href={mailtoHref}
-                  className="flex w-full items-center justify-center gap-2 rounded-full border border-[#E5DFD7] bg-[#FAF9F6] px-6 py-3.5 text-sm font-medium text-[#181818] transition-colors hover:border-[#181818] hover:bg-white"
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEmailFormOpen((prev) => !prev);
+                    setEmailError(null);
+                  }}
+                  aria-expanded={emailFormOpen}
+                  className="flex w-full items-center justify-center gap-2 rounded-full border border-[#E5DFD7] bg-[#FAF9F6] px-6 py-3.5 text-sm font-medium text-[#181818] transition-colors hover:border-[#181818] hover:bg-white cursor-pointer"
                 >
                   <Mail className="h-4 w-4" strokeWidth={1.5} />
-                  Send Email Inquiry
-                </a>
+                  {emailFormOpen ? "Hide Email Form" : "Send Email Inquiry"}
+                </button>
               </div>
+
+              {/* Inline EmailJS Inquiry Drawer */}
+              <AnimatePresence initial={false}>
+                {emailFormOpen && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
+                    className="overflow-hidden"
+                  >
+                    <div className="mt-4 rounded-xl border border-[#E5DFD7] bg-[#FAF9F6] p-4">
+                      {emailSent ? (
+                        <div className="space-y-3 text-center py-2">
+                          <div className="mx-auto inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#EFF2EC] text-[#5A634C]">
+                            <CheckCircle2 className="h-5 w-5" strokeWidth={1.5} />
+                          </div>
+                          <p className="font-serif text-lg text-[#181818]">
+                            Inquiry Sent
+                          </p>
+                          <p className="text-xs leading-relaxed text-[#6B6661] font-light">
+                            Thank you, {guestName}. We received your request at{" "}
+                            {siteConfig.email} and will reply shortly.
+                          </p>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEmailSent(false);
+                              setGuestNotes("");
+                            }}
+                            className="text-xs font-medium text-[#181818] underline underline-offset-4 cursor-pointer"
+                          >
+                            Send another message
+                          </button>
+                        </div>
+                      ) : (
+                        <form
+                          onSubmit={handleTourEmailSubmit}
+                          className="space-y-3"
+                        >
+                          <label className="block">
+                            <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6B6661]">
+                              Full Name *
+                            </span>
+                            <input
+                              type="text"
+                              required
+                              value={guestName}
+                              onChange={(e) => setGuestName(e.target.value)}
+                              placeholder="Your full name"
+                              className="mt-1 w-full rounded-lg border border-[#E5DFD7] bg-white px-3.5 py-2.5 text-xs text-[#181818] placeholder:text-[#6B6661]/50 focus:border-[#181818] focus:outline-none"
+                            />
+                          </label>
+
+                          <label className="block">
+                            <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6B6661]">
+                              Email Address *
+                            </span>
+                            <input
+                              type="email"
+                              required
+                              value={guestEmail}
+                              onChange={(e) => setGuestEmail(e.target.value)}
+                              placeholder="you@example.com"
+                              className="mt-1 w-full rounded-lg border border-[#E5DFD7] bg-white px-3.5 py-2.5 text-xs text-[#181818] placeholder:text-[#6B6661]/50 focus:border-[#181818] focus:outline-none"
+                            />
+                          </label>
+
+                          <label className="block">
+                            <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6B6661]">
+                              Notes (Optional)
+                            </span>
+                            <textarea
+                              rows={3}
+                              value={guestNotes}
+                              onChange={(e) => setGuestNotes(e.target.value)}
+                              placeholder="Hotel pickup in Marrakech, pace, or questions..."
+                              className="mt-1 w-full rounded-lg border border-[#E5DFD7] bg-white px-3.5 py-2 text-xs text-[#181818] placeholder:text-[#6B6661]/50 focus:border-[#181818] focus:outline-none resize-y"
+                            />
+                          </label>
+
+                          {emailError && (
+                            <div
+                              role="alert"
+                              className="flex items-start gap-2 rounded-lg border border-[#B06C4E]/30 bg-[#F5ECE7] p-3 text-[11px] leading-relaxed text-[#7A3F26]"
+                            >
+                              <AlertCircle
+                                className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#B06C4E]"
+                                strokeWidth={1.5}
+                              />
+                              <div>
+                                <p>{emailError}</p>
+                                <a
+                                  href={mailtoHref}
+                                  className="mt-1 inline-block font-medium underline underline-offset-2"
+                                >
+                                  Open email client instead
+                                </a>
+                              </div>
+                            </div>
+                          )}
+
+                          <button
+                            type="submit"
+                            disabled={emailSending}
+                            className="flex w-full items-center justify-center gap-2 rounded-full bg-[#181818] px-5 py-2.5 text-xs font-medium text-[#FAF9F6] transition-colors hover:bg-[#2C2A29] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+                          >
+                            {emailSending ? (
+                              <>
+                                <Loader2
+                                  className="h-3.5 w-3.5 animate-spin"
+                                  strokeWidth={1.5}
+                                />
+                                Sending...
+                              </>
+                            ) : (
+                              <>
+                                <Send className="h-3.5 w-3.5" strokeWidth={1.5} />
+                                Send Inquiry
+                              </>
+                            )}
+                          </button>
+                        </form>
+                      )}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
               <div className="mt-5 border-t border-[#E5DFD7] pt-4 text-center">
                 <p className="text-xs text-[#6B6661] font-light">

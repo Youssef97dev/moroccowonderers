@@ -134,13 +134,17 @@ export function HomeClient() {
                 className="mb-5 inline-flex items-center gap-2.5 text-[11px] font-medium uppercase tracking-[0.22em] text-[#FAF9F6]/85"
               >
                 <span className="h-px w-7 bg-[#FAF9F6]/60" />
-                High Atlas · Mount Toubkal · Marrakech
+                Wander with Ismail · High Atlas · Marrakech
               </motion.p>
 
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.85, delay: 0.1, ease: EDITORIAL_EASE }}
+                transition={{
+                  duration: 0.85,
+                  delay: 0.1,
+                  ease: EDITORIAL_EASE,
+                }}
                 className="font-serif text-4xl sm:text-6xl lg:text-[68px] font-normal leading-[1.06] tracking-[-0.02em] text-[#FAF9F6]"
               >
                 Where the High Atlas meets{" "}
@@ -401,8 +405,8 @@ export function HomeClient() {
                 No itineraries match that exact combination.
               </p>
               <p className="mt-2 text-sm text-[#6B6661]">
-                Reset the filters to view all {TOURS.length} curated High Atlas experiences,
-                or ask us to tailor a bespoke itinerary.
+                Reset the filters to view all {TOURS.length} curated High Atlas
+                experiences, or ask us to tailor a bespoke itinerary.
               </p>
               <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
                 <button
@@ -446,8 +450,8 @@ export function HomeClient() {
               <Reveal delay={0.1} className="space-y-4">
                 <p className="text-base leading-relaxed text-[#6B6661] font-light">
                   Born in the terraced valleys beneath Mount Toubkal, Morocco
-                  Wanderers reimagines Moroccan trekking through a calmer,
-                  more intentional lens. We pair the quiet elegance of curated
+                  Wanderers reimagines Moroccan trekking through a calmer, more
+                  intentional lens. We pair the quiet elegance of curated
                   European travel with generations of Amazigh mountain craft.
                 </p>
                 <p className="text-base leading-relaxed text-[#6B6661] font-light">
@@ -636,7 +640,10 @@ export function HomeClient() {
                         </span>
                         <span className="inline-flex items-center gap-1 text-[#E5DFD7] group-hover:text-white">
                           View Traverse
-                          <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                          <ArrowUpRight
+                            className="h-3.5 w-3.5"
+                            strokeWidth={1.5}
+                          />
                         </span>
                       </div>
                     </div>
