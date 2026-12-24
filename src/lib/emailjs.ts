@@ -16,9 +16,9 @@ export interface InquiryEmailPayload {
 const PLACEHOLDER_PREFIX = "your_";
 
 export function getEmailJsConfig() {
-  const serviceId = (process.env.EMAILJS_SERVICE_ID ?? "").trim();
-  const templateId = (process.env.EMAILJS_TEMPLATE_ID ?? "").trim();
-  const publicKey = (process.env.EMAILJS_PUBLIC_KEY ?? "").trim();
+  const serviceId = (process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID ?? "").trim();
+  const templateId = (process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID ?? "").trim();
+  const publicKey = (process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY ?? "").trim();
 
   const isValid = (value: string) =>
     value.length > 0 && !value.toLowerCase().startsWith(PLACEHOLDER_PREFIX);
